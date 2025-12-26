@@ -7,7 +7,7 @@ public interface DatabaseOperation {
 
 	void readAllStudents();
 
-	void update(Student student, int studentId);
+	void update(String studentName, int studentAge, int studentId);
 
 	void delete(int studentId);
 

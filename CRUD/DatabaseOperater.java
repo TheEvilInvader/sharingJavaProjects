@@ -55,14 +55,14 @@ public class DatabaseOperater implements DatabaseOperation{
         }
     }
 	@Override
-	public void update(Student student, int studentId) {
+	public void update(String studentName, int studentAge, int studentId) {
 		String sql = "UPDATE students SET name = ?, age = ? WHERE id = ?";
 
 		try (Connection conn = CreateConnection.getConnection();
 			 PreparedStatement stmt = conn.prepareStatement(sql)) {
 
-			stmt.setString(1, student.getName());
-			stmt.setInt(2, student.getAge());
+			stmt.setString(1, studentName);
+			stmt.setInt(2, studentAge);
 			stmt.setInt(3, studentId);
 
 			int rowsAffected = stmt.executeUpdate();

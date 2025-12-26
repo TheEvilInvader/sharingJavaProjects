@@ -4,6 +4,9 @@ import java.util.Scanner;
 public class Main {
 	public static void main(String[] args) {
 		int studentId;
+		int	studentAge;
+		String studentName;
+		Student newStudent;
 		System.out.println("Welcome to the Student Management System");
 		System.out.println("Please select a number for the operation you want");
 		System.out.println("1. Create Student");
@@ -15,12 +18,17 @@ public class Main {
 		int choice = scanner.nextInt();
 		DatabaseOperater dbOperater = new DatabaseOperater();
 		Student student = new Student("Hi", 20, 1);
+		dbOperater.createStudent(student);
 
 		switch (choice) {
 			case 1:
 				{
 					System.out.println("give the student a name, age , id");
-					dbOperater.createStudent(student);
+					studentName = scanner.next();
+					studentAge = scanner.nextInt();
+					studentId = scanner.nextInt();
+					newStudent = new Student(studentName, studentAge, studentId);
+					dbOperater.createStudent(newStudent);
 					break;
 				}
 			case 2:
@@ -38,8 +46,10 @@ public class Main {
 			case 4:
 				{
 					System.out.println("Enter Student ID to update and the new name and age");
+					studentName = scanner.next();
+					studentAge = scanner.nextInt();
 					studentId = scanner.nextInt();
-					dbOperater.update(student, studentId);
+					dbOperater.update(studentName, studentAge, studentId);
 					break;
 				}
 			case 5:
